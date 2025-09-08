@@ -1,0 +1,174 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #0a0a1a;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+#canvas-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+canvas {
+  display: block;
+}
+
+.node {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid #4CAF50;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.node:hover {
+  transform: scale(1.1);
+  background: rgba(76, 175, 80, 0.2);
+}
+
+.node-icon {
+  font-size: 24px;
+}
+
+/* Context Menu Styles */
+.context-menu {
+  position: fixed;
+  background: #2a2a3a;
+  border: 1px solid #4CAF50;
+  border-radius: 8px;
+  padding: 10px 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  z-index: 10000;
+  min-width: 150px;
+}
+
+.context-menu-item {
+  padding: 8px 15px;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.context-menu-item:hover {
+  background: rgba(76, 175, 80, 0.3);
+}
+
+.context-menu-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 5px 0;
+}
+
+/* Save/Load Controls */
+.controls {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.control-btn {
+  background: rgba(42, 42, 58, 0.9);
+  border: 1px solid #4CAF50;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 10px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+  background: rgba(76, 175, 80, 0.3);
+  transform: translateY(-2px);
+}
+
+.save-status {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  background: rgba(42, 42, 58, 0.9);
+  color: #4CAF50;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.save-status.show {
+  opacity: 1;
+}
+
+/* Data Flow Animation */
+.data-particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(45deg, #4CAF50, #00ff88);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 500;
+  box-shadow: 0 0 15px rgba(76, 175, 80, 0.8);
+  animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+@keyframes moveParticle {
+  from {
+    transform: translate(var(--start-x), var(--start-y)) scale(0.8);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate(var(--end-x), var(--end-y)) scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* Save Status */
+.save-status {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  background: rgba(42, 42, 58, 0.9);
+  color: #4CAF50;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+}
+
+.save-status.show {
+  opacity: 1;
+}
+
+.save-status.error {
+  color: #ff6b6b;
+}

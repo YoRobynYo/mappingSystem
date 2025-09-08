@@ -1,0 +1,27 @@
+{
+  "name": "a-mapping-system",
+  "version": "1.0.0",
+  "description": "Electron app with data flow mapping system",
+  "author": "Your Name",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "dev": "electron . --dev"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0",
+    "systeminformation": "^5.21.22"
+  },
+  "build": {
+    "appId": "a-mapping-system",
+    "productName": "A Mapping System",
+    "directories": {
+      "output": "dist"
+    }
+  }
+}

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Visual Mapping System</title>
+  <link rel="stylesheet" href="visual-map.css">
+</head>
+
+<body>
+  <div id="canvas-container">
+    <canvas id="main-canvas"></canvas>
+
+    <div class="node" style="top: 100px; left: 100px;" onclick="openYoutube()">
+      <div class="node-icon">🎬</div>
+    </div>
+    <div class="node" style="top: 100px; left: 300px;" onclick="openMonitor()">
+      <div class="node-icon">📊</div>
+    </div>
+    <div class="node" style="top: 300px; left: 200px;" onclick="openComingSoon()">
+      <div class="node-icon">🚀</div>
+    </div>
+  </div>
+
+  <!-- Slide-in Menu Toggle Button -->
+  <button id="menuToggle" style="
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1001;
+  padding: 12px;
+  background: #2d3436;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+">
+    ⚙️
+  </button>
+
+  <!-- Slide-in Menu -->
+  <div id="sideMenu" style="
+  position: fixed;
+  top: 0;
+  right: -300px;
+  width: 300px;
+  height: 100vh;
+  background: linear-gradient(135deg, #2d3436 0%, #2d3436 100%);
+  z-index: 1000;
+  transition: right 0.3s ease;
+  padding: 80px 20px 20px 20px;
+  box-shadow: -5px 0 25px rgba(0,0,0,0.4);
+  overflow-y: auto;
+">
+    <h2 style="color: #dfe6e9; margin-bottom: 30px; text-align: center;">🔧 Control Panel</h2>
+
+    <!-- Clear Data Button -->
+    <div class="menu-item" onclick="clearAllData()" style="
+    background: #ff7675;
+    border-left: 4px solid #d63031;
+  ">
+      <span class="icon">🗑️</span>
+      <span>Clear All Data</span>
+    </div>
+
+    <!-- System Monitor -->
+    <div class="menu-item" onclick="openSystemMonitor()" style="
+    background: #74b9ff;
+    border-left: 4px solid #0984e3;
+  ">
+      <span class="icon">📊</span>
+      <span>System Monitor</span>
+    </div>
+
+    <!-- YouTube Player -->
+    <div class="menu-item" onclick="openYoutubePlayer()" style="
+    background: #ff6b6b;
+    border-left: 4px solid #ee5a24;
+  ">
+      <span class="icon">🎬</span>
+      <span>YouTube Player</span>
+    </div>
+
+    <!-- AI Companion -->
+    <div class="menu-item" onclick="openAICompanion()" style="
+    background: #a29bfe;
+    border-left: 4px solid #6c5ce7;
+  ">
+      <span class="icon">🤖</span>
+      <span>AI Companion</span>
+    </div>
+
+    <!-- Settings -->
+    <div class="menu-item" onclick="openSettings()" style="
+    background: #00cec9;
+    border-left: 4px solid #00b894;
+  ">
+      <span class="icon">⚙️</span>
+      <span>Settings</span>
+    </div>
+
+    <!-- File Manager -->
+    <div class="menu-item" onclick="openFileManager()" style="
+    background: #fdcb6e;
+    border-left: 4px solid #f39c12;
+  ">
+      <span class="icon">📁</span>
+      <span>File Manager</span>
+    </div>
+
+    <!-- Help -->
+    <div class="menu-item" onclick="openHelp()" style="
+    background: #636e72;
+    border-left: 4px solid #2d3436;
+  ">
+      <span class="icon">❓</span>
+      <span>Help & Docs</span>
+    </div>
+  </div>
+
+  <style>
+    .menu-item {
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .menu-item:hover {
+      transform: translateX(-5px);
+      background: rgba(255, 255, 255, 0.1) !important;
+    }
+
+    .menu-item .icon {
+      font-size: 20px;
+      margin-right: 15px;
+      width: 30px;
+      text-align: center;
+    }
+
+    .menu-item span:last-child {
+      font-weight: 500;
+    }
+  </style>
+
+  <script>
+    // Menu toggle functionality
+    const menuToggle = document.getElementById('menuToggle');
+    const sideMenu = document.getElementById('sideMenu');
+    let menuOpen = false;
+
+    menuToggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      sideMenu.style.right = menuOpen ? '0' : '-300px';
+      menuToggle.innerHTML = menuOpen ? '✕' : '⚙️';
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (menuOpen && !sideMenu.contains(e.target) && e.target !== menuToggle) {
+        menuOpen = false;
+        sideMenu.style.right = '-300px';
+        menuToggle.innerHTML = '⚙️';
+      }
+    });
+
+    // Menu item functions
+    async function clearAllData() {
+      if (confirm('🚨 Delete ALL stored data? This cannot be undone!')) {
+        try {
+          // Clear electron store
+          await window.electronAPI.clearAllData();
+
+          // Clear browser storage too!
+          const browserResult = await window.electronAPI.clearBrowserStorage();
+          console.log(browserResult);
+
+          alert('✅ All data cleared successfully!\nElectron Store + Browser Storage');
+
+          // Close menu after action
+          menuOpen = false;
+          sideMenu.style.right = '-300px';
+          menuToggle.innerHTML = '⚙️';
+
+          // Optional: Reload to see changes
+          setTimeout(() => location.reload(), 1000);
+
+        } catch (error) {
+          alert('❌ Error clearing data: ' + error.message);
+        }
+      }
+    }
+
+    function openSystemMonitor() {
+      window.electronAPI.openSystemMonitor();
+      closeMenu();
+    }
+
+    function openYoutubePlayer() {
+      window.electronAPI.openYoutubeVideo('https://youtube.com');
+      closeMenu();
+    }
+
+    function openAICompanion() {
+      window.electronAPI.openAICompanion('Hello');
+      closeMenu();
+    }
+
+    function openSettings() {
+      alert('Settings panel coming soon!');
+      closeMenu();
+    }
+
+    function openFileManager() {
+      alert('File manager coming soon!');
+      closeMenu();
+    }
+
+    function openHelp() {
+      alert('Help documentation coming soon!');
+      closeMenu();
+    }
+
+    function closeMenu() {
+      menuOpen = false;
+      sideMenu.style.right = '-300px';
+      menuToggle.innerHTML = '⚙️';
+    }
+  </script>
+
+  <script src="visual-map.js"></script>
+</body>
+
+</html>
