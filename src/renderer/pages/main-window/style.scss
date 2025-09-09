@@ -1,0 +1,237 @@
+/* EMERGENCY VISIBILITY FIX */
+body,
+html,
+#canvas-container,
+#main-canvas {
+  border: 2px solid #ff00ff !important;
+  /* Magenta border */
+  background: #0000ff !important;
+  /* Blue background */
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+  position: static !important;
+}
+
+.node {
+  background: #00ff00 !important;
+  /* Bright green */
+  border: 3px solid #ffff00 !important;
+  /* Yellow border */
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+  z-index: 9999 !important;
+  /* Force on top */
+}
+
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-size: cover;
+  color: #eee;
+}
+
+.dashboard-layout {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+/* Scrollbar styling */
+body {
+  overflow-y: scroll;
+  scrollbar-width: thin;
+  scrollbar-color: #4CAF50 #2d2d2d;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  background-color: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #4CAF50;
+  border-radius: 6px;
+  border: 3px solid #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #66bb6a;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #1a1a1a;
+}
+
+
+/* Forever scrollbar */
+#forever-scrollbar {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 20px;
+  height: 100vh;
+  background: rgba(135, 206, 250, 0.7);
+  z-index: 1002;
+  overflow-y: scroll;
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.scrollbar-content {
+  height: 1000vh;
+  width: 1px;
+}
+
+/* Menu toggle button styling */
+.menu-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1001;
+  padding: 12px;
+  background: #2d3436;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Side menu styling */
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: -300px;
+  width: 300px;
+  height: 100%;
+  background: rgba(45, 52, 54, 0.95);
+  z-index: 1000;
+  box-shadow: -4px 0 12px rgba(0, 0, 0, 0.3);
+  transition: right 0.3s ease;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  color: white;
+  padding-top: 80px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  overflow-y: auto;
+}
+
+.menu-content {
+  padding: 0 20px;
+}
+
+.menu-title {
+  color: #4CAF50;
+  border-bottom: 2px solid #4CAF50;
+  padding-bottom: 10px;
+}
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+}
+
+.menu-list li {
+  margin-bottom: 10px;
+}
+
+.menu-btn {
+  width: 100%;
+  padding: 12px;
+  text-align: left;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.menu-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.clear-data-btn {
+  width: 100%;
+  padding: 12px;
+  text-align: left;
+  background: none;
+  border: 1px solid #e74c3c;
+  color: #e74c3c;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.clear-data-btn:hover {
+  background: rgba(231, 76, 60, 0.1);
+}
+
+/* Canvas and Node Styles */
+#main-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #1a1a1a;
+  /* Add a background so you can see it */
+}
+
+.node {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: rgba(76, 175, 80, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.node:hover {
+  transform: scale(1.1);
+  background: rgba(76, 175, 80, 1);
+}
+
+.node-icon {
+  font-size: 24px;
+}
+
+/* Position your nodes */
+.node:nth-child(1) {
+  top: 20%;
+  left: 20%;
+}
+
+.node:nth-child(2) {
+  top: 50%;
+  left: 50%;
+}
+
+.node:nth-child(3) {
+  top: 80%;
+  left: 80%;
+}
+
+/* Make sure canvas container fills the space */
+#canvas-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}

@@ -17,24 +17,31 @@ if (process.contextIsolated) {
     openAICompanionImage: (payload) => ipcRenderer.invoke('open-ai-companion-image', payload),
     downloadYouTubeVideo: (url, outputPath) => ipcRenderer.invoke('download-youtube-video', url, outputPath),
     
-    // ADD BROWSER STORAGE CLEARING
-    clearBrowserStorage: () => {
-      // Clear all browser storage types
+    // UPDATED BROWSER STORAGE CLEARING - FIXED AWAIT ISSUE
+    clearBrowserStorage: async () => {
       try {
         localStorage.clear();
         sessionStorage.clear();
         console.log('🗑️ Cleared localStorage and sessionStorage');
         
-        // Clear IndexedDB databases
+        // This part needs to be awaited to ensure it completes
         if (indexedDB && indexedDB.databases) {
-          indexedDB.databases().then(databases => {
-            databases.forEach(db => {
-              if (db.name) {
-                indexedDB.deleteDatabase(db.name);
-                console.log('🗑️ Deleted IndexedDB:', db.name);
-              }
-            });
-          }).catch(console.error);
+          const databases = await indexedDB.databases();
+          for (const db of databases) {
+            if (db.name) {
+              await new Promise((resolve, reject) => {
+                const request = indexedDB.deleteDatabase(db.name);
+                request.onsuccess = () => {
+                  console.log('🗑️ Deleted IndexedDB:', db.name);
+                  resolve();
+                };
+                request.onerror = () => {
+                  console.error('❌ Failed to delete IndexedDB:', db.name);
+                  reject(request.error);
+                };
+              });
+            }
+          }
         }
         
         // Clear cookies
@@ -44,10 +51,10 @@ if (process.contextIsolated) {
           document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/";
         });
         
-        return 'Browser storage cleared successfully';
+        return { success: true, message: 'Browser storage cleared successfully' };
       } catch (error) {
         console.error('Error clearing browser storage:', error);
-        return 'Error clearing browser storage: ' + error.message;
+        return { success: false, message: 'Error clearing browser storage: ' + error.message };
       }
     }
   });
@@ -67,24 +74,29 @@ if (process.contextIsolated) {
     openAICompanionImage: (payload) => ipcRenderer.invoke('open-ai-companion-image', payload),
     downloadYouTubeVideo: (url, outputPath) => ipcRenderer.invoke('download-youtube-video', url, outputPath),
     
-    // ADD BROWSER STORAGE CLEARING
-    clearBrowserStorage: () => {
+    // UPDATED BROWSER STORAGE CLEARING - FIXED AWAIT ISSUE
+    clearBrowserStorage: async () => {
       try {
         localStorage.clear();
         sessionStorage.clear();
         console.log('🗑️ Cleared localStorage and sessionStorage');
         
         if (indexedDB && indexedDB.databases) {
-          indexedDB.databases().then(databases => {
-            databases.forEach(db => {
-              if (db.name) indexedDB.deleteDatabase(db.name);
-            });
-          });
+          const databases = await indexedDB.databases();
+          for (const db of databases) {
+            if (db.name) {
+              await new Promise((resolve, reject) => {
+                const request = indexedDB.deleteDatabase(db.name);
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+              });
+            }
+          }
         }
         
-        return 'Browser storage cleared successfully';
+        return { success: true, message: 'Browser storage cleared successfully' };
       } catch (error) {
-        return 'Error clearing browser storage: ' + error.message;
+        return { success: false, message: 'Error clearing browser storage: ' + error.message };
       }
     }
   };

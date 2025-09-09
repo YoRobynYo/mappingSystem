@@ -7,12 +7,46 @@ sass css/style.scss css/style.css
 this will link the style.scss with the css for the scss to run 
 
     in the terminal run :: 
-cd mcp-layout 
+cd A-MappingSystem
 then run 
-npx sass src/modules/style.scss css/style.css --watch
+npm run watch:scss
 
 then in a new terminal 
 npm start ~ this will start the electron browser
+
+
+###### how it works ####
+Here is the corrected script for your package.json:
+Corrected package.json Scripts Section:
+json
+
+"scripts": {
+  "start": "electron .",
+  "build": "electron-builder",
+  "dev": "electron . --dev",
+  "watch:scss": "sass --watch css/style.scss:assets/css/style.css"
+}
+
+the setup :: 
+
+    After: css/style.scss:assets/css/style.css
+
+This now correctly tells the Sass compiler:
+
+    Watch: css/style.scss
+
+    Compile to: assets/css/style.css
+
+    Save your package.json file.
+
+    Run the command again in the terminal:
+
+    npm run watch:scss
+
+    don't forget after to run the 
+    (npm start) in a new terminal to start electron
+
+
 
 a hard reset to the last saved point in Github 
 git reset --hard origin/feature/youtube-container

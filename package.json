@@ -2,16 +2,18 @@
   "name": "a-mapping-system",
   "version": "1.0.0",
   "description": "Electron app with data flow mapping system",
-  "author": "Your Name",
+  "author": "RM",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "build": "electron-builder",
-    "dev": "electron . --dev"
+    "dev": "electron . --dev",
+    "watch:scss": "sass --watch css/style.scss:src/renderer/pages/main-window/visual-map.css"
   },
   "devDependencies": {
     "electron": "^31.0.0",
-    "electron-builder": "^26.0.12"
+    "electron-builder": "^26.0.12",
+    "sass": "^1.92.1"
   },
   "dependencies": {
     "electron-store": "^8.1.0",
