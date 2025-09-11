@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Enhanced Visual Mapping System</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <link rel="stylesheet" href="visual-map.css">
+</head>
+
+<body>
+  <div id="canvas-container">
+    <svg id="svg-canvas"></svg>
+
+    <!-- Main Drop Zone -->
+    <div id="main-drop-zone">
+      <h2>🎯 Visual Code Mapper</h2>
+      <p>Drag & Drop .js/.ts/.py files here</p>
+      <p><strong>Or</strong></p>
+      <button onclick="loadDemoNodes()" class="layout-btn" style="width: auto; margin: 10px;">Load Demo Map</button>
+    </div>
+  </div>
+
+  <!-- Upload Message -->
+  <div id="upload-message" class="upload-message"></div>
+
+  <button id="menuToggle" class="menu-toggle">⚙️</button>
+
+  <div id="sideMenu" class="side-menu">
+    <div class="menu-content">
+      <h3 class="menu-title">Visual Code Mapper</h3>
+
+      <div class="menu-section">
+        <h4>🎛️ Parsing Sensitivity</h4>
+        <div class="sensitivity-controls">
+          <label class="radio-label">
+            <input type="radio" name="parsing-mode" value="minimal" onchange="setParsingMode('minimal')">
+            <span>Minimal (Classes, Main Functions)</span>
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="parsing-mode" value="standard" checked onchange="setParsingMode('standard')">
+            <span>Standard (Balanced)</span>
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="parsing-mode" value="detailed" onchange="setParsingMode('detailed')">
+            <span>Detailed (Everything)</span>
+          </label>
+        </div>
+        <button onclick="reprocessFiles()" class="layout-btn" style="background: #FF9800;">Reprocess Files</button>
+      </div>
+
+      <div class="menu-section">
+        <h4>📊 Node Limits</h4>
+        <div class="limit-controls">
+          <label>Max nodes per file:</label>
+          <select id="node-limit" onchange="updateNodeLimit()">
+            <option value="20">20 nodes</option>
+            <option value="50" selected>50 nodes</option>
+            <option value="100">100 nodes</option>
+            <option value="999">No limit</option>
+          </select>
+        </div>
+        <div class="current-stats">
+          <p>Current: <span id="node-count">0</span> nodes, <span id="link-count">0</span> connections</p>
+        </div>
+      </div>
+
+      <div class="menu-section">
+        <h4>📁 Load Files</h4>
+        <div id="drag-drop-area" class="drag-drop-area">
+          <p>Drag & Drop .js/.ts/.py files here</p>
+        </div>
+        <input type="file" id="file-input" accept=".js,.ts,.py" multiple style="display: none;">
+        <button onclick="document.getElementById('file-input').click()" class="layout-btn">Choose Files</button>
+        <button onclick="loadDemoNodes()" class="layout-btn">Load Demo Map</button>
+        <button onclick="clearAllData()" class="layout-btn" style="background: #F44336;">Clear All</button>
+      </div>
+
+      <div class="menu-section">
+        <h4>🎯 Layout Controls</h4>
+        <button onclick="layoutNodes('force')" class="layout-btn">Force Layout</button>
+        <button onclick="layoutNodes('hierarchical')" class="layout-btn">Hierarchical</button>
+        <button onclick="layoutNodes('circular')" class="layout-btn">Circular</button>
+        <button onclick="layoutNodes('grid')" class="layout-btn">Grid Layout</button>
+        <button onclick="toggleConnections()" class="layout-btn">Toggle Connections</button>
+        <button onclick="resetView()" class="layout-btn">Reset View</button>
+        <button onclick="fitToCanvas()" class="layout-btn">Fit to Canvas</button>
+        <button onclick="exportMap()" class="layout-btn">Export Map</button>
+      </div>
+
+      <div class="menu-section">
+        <h4>🔍 Variable/Function Tracker</h4>
+        <div class="tracker-controls">
+          <input type="text" id="search-input" placeholder="Search functions/variables..." class="search-input">
+          <button onclick="searchAndHighlight()" class="layout-btn">Search</button>
+          <button onclick="clearSearch()" class="layout-btn" style="background: #FF9800;">Clear Search</button>
+        </div>
+        <div class="tracker-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="follow-vars" onchange="toggleVariableTracking()">
+            <span>Track Variable Usage</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="follow-funcs" onchange="toggleFunctionTracking()">
+            <span>Track Function Calls</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="menu-section">
+        <h4>🎨 Legend</h4>
+        <div class="legend-item" onclick="filterByType('function')">
+          <div class="legend-color" style="background: #4CAF50;"></div>
+          <span>Functions</span>
+        </div>
+        <div class="legend-item" onclick="filterByType('variable')">
+          <div class="legend-color" style="background: #2196F3;"></div>
+          <span>Variables</span>
+        </div>
+        <div class="legend-item" onclick="filterByType('ipcHandler')">
+          <div class="legend-color" style="background: #FFC107;"></div>
+          <span>IPC Handlers</span>
+        </div>
+        <div class="legend-item" onclick="filterByType('condition')">
+          <div class="legend-color" style="background: #F44336;"></div>
+          <span>Conditions</span>
+        </div>
+        <div class="legend-item" onclick="filterByType('class')">
+          <div class="legend-color" style="background: #9C27B0;"></div>
+          <span>Classes</span>
+        </div>
+        <div class="legend-item" onclick="filterByType('import')">
+          <div class="legend-color" style="background: #FF5722;"></div>
+          <span>Imports/Exports</span>
+        </div>
+        <div class="legend-item" onclick="filterByType('method')">
+          <div class="legend-color" style="background: #00BCD4;"></div>
+          <span>Methods</span>
+        </div>
+        <div class="legend-item" onclick="filterByType('loop')">
+          <div class="legend-color" style="background: #795548;"></div>
+          <span>Loops</span>
+        </div>
+      </div>
+
+      <div id="sidebar-info-panel" class="sidebar-info-panel" style="display: none;">
+        <h4>📋 Node Details</h4>
+        <div id="sidebar-node-details"></div>
+        <div id="connected-nodes" class="connected-section"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="visual-map.js"></script>
+</body>
+
+</html>

@@ -3,6 +3,7 @@ To setup the project::
     setup the css to compile the scss 
 In the css folder add style.scss 
 open a new terminal in the folder layout name (cd into mcp-layout)
+my css path /Users/robynmai/DeskumentProjects/A-MappingSystem/src/renderer/pages/main-window/visual-map.css
 sass css/style.scss css/style.css
 this will link the style.scss with the css for the scss to run 
 

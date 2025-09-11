@@ -1,0 +1,258 @@
+/* ADD THESE STYLES TO YOUR EXISTING visual-map.css */
+/* Enhanced sidebar sections */
+.menu-section {
+  margin-bottom: 25px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 15px;
+}
+
+.menu-section:last-child {
+  border-bottom: none;
+}
+
+.menu-section h4 {
+  margin: 0 0 12px 0;
+  color: #4CAF50;
+  font-size: 14px;
+  border-bottom: 2px solid #4CAF50;
+  padding-bottom: 5px;
+}
+
+/* Enhanced drag-drop area */
+.drag-drop-area {
+  border: 2px dashed #4CAF50;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  color: #4CAF50;
+  margin: 10px 0;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  background: rgba(76, 175, 80, 0.1);
+}
+
+.drag-drop-area:hover,
+.drag-drop-area.drag-over {
+  border-color: #FFD700;
+  color: #FFD700;
+  background: rgba(255, 215, 0, 0.1);
+}
+
+.drag-drop-area p {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* Layout control buttons */
+.layout-btn {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.layout-btn:hover {
+  background: #66bb6a;
+  transform: translateX(3px);
+}
+
+/* Legend inside sidebar */
+.sidebar-legend {
+  background: rgba(30, 30, 30, 0.8);
+  padding: 15px;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+
+.sidebar-legend h4 {
+  margin: 0 0 10px 0;
+  color: #fff;
+  font-size: 13px;
+}
+
+.sidebar-legend-item {
+  display: flex;
+  align-items: center;
+  margin: 8px 0;
+  font-size: 12px;
+}
+
+.sidebar-legend-color {
+  width: 14px;
+  height: 14px;
+  margin-right: 10px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Info panel inside sidebar */
+.sidebar-info-panel {
+  background: rgba(30, 30, 30, 0.9);
+  padding: 15px;
+  border-radius: 8px;
+  margin: 15px 0;
+  border: 1px solid #2196F3;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.sidebar-info-panel h4 {
+  margin: 0 0 10px 0;
+  color: #2196F3;
+  font-size: 14px;
+}
+
+.sidebar-info-panel pre {
+  background: #1a1a1a;
+  padding: 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  overflow-x: auto;
+  color: #fff;
+  white-space: pre-wrap;
+}
+
+.sidebar-info-panel p {
+  margin: 5px 0;
+  font-size: 12px;
+  color: #ccc;
+}
+
+/* Update existing side menu */
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 400px;
+  height: 100%;
+  background: rgba(45, 52, 54, 0.95);
+  z-index: 1000;
+  box-shadow: -4px 0 12px rgba(0, 0, 0, 0.3);
+  transition: right 0.3s ease;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  color: white;
+  padding: 20px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  overflow-y: auto;
+}
+
+.side-menu.open {
+  right: 0;
+}
+
+/* Connection visualization */
+.connection-line {
+  stroke: #4CAF50;
+  stroke-width: 2;
+  fill: none;
+  opacity: 0.7;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.connection-line:hover {
+  stroke-width: 3;
+  opacity: 1;
+}
+
+.connection-arrow {
+  fill: #4CAF50;
+}
+
+.connection-group {
+  pointer-events: all;
+}
+
+/* Enhanced node interactions */
+.node.selected {
+  border: 2px solid #FFD700 !important;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+}
+
+.node.highlighted {
+  border: 2px solid #FF4444 !important;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+/* SVG canvas */
+#svg-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Drop zone styling */
+.main-drop-zone {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 3px dashed #4CAF50;
+  border-radius: 10px;
+  padding: 40px;
+  text-align: center;
+  color: #4CAF50;
+  font-size: 18px;
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.main-drop-zone.drag-over {
+  opacity: 1;
+  border-color: #FFD700;
+  color: #FFD700;
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+/* Connection tooltip */
+.connection-tooltip {
+  background: rgba(0, 0, 0, 0.9) !important;
+  color: white !important;
+  padding: 8px !important;
+  border-radius: 4px !important;
+  font-size: 12px !important;
+  border: 1px solid #4CAF50;
+}
+
+/* Menu toggle update */
+.menu-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1002;
+  padding: 12px;
+  background: #2d3436;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+}
+
+.menu-toggle:hover {
+  background: #4CAF50;
+  transform: scale(1.1);
+}
+
+/*# sourceMappingURL=visual-map.css.map */
